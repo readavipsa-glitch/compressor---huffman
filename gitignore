@@ -1,0 +1,5 @@
+*.exe
+*.huf
+output.txt
+a.out
+huffman
