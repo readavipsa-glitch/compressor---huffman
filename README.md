@@ -113,19 +113,6 @@ Let *n* be the file size in bytes and *k* the number of distinct bytes (at most 
 
 Since k is at most 256, the tree-building cost is a small constant, and the total runtime is effectively O(n).
 
-## Limitations
-- The fixed-size header makes **small files bigger** after compression.
-- Already-compressed or random data (images, zip files, videos) will not shrink.
-- Files compressed on one operating system may not decompress on another, because `unsigned long` has different sizes on Windows and Linux.
-- The whole file is read twice during compression.
-
-## Future Improvements
-- Replace the linear search with a **min-heap (priority queue)**, giving O(k log k) tree building
-- Use fixed-width integers (`uint32_t`) so files work across systems
-- Store a compact tree instead of 256 counts, so small files shrink too
-- Add a magic number and checksum to detect corrupt files
-- Print compression ratio and timing after each run
-- Add automated tests
 
 ## What I Learned
 - Building and traversing binary trees in C
